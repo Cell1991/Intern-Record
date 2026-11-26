@@ -1,0 +1,16 @@
+{
+  "name": "intern-record",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "shop:api": "npm --prefix ../intern-workshop/01-nodejs/02-online-shop-api run dev",
+    "shop:web": "npm --prefix ../intern-workshop/02-vue/03-online-shop-web run dev",
+    "shop:dev": "node scripts/run-shop.mjs",
+    "shop:seed": "npm --prefix ../intern-workshop/01-nodejs/02-online-shop-api run seed",
+    "vue:1": "npm --prefix ../intern-workshop/02-vue/01-profile-card run dev",
+    "vue:2": "npm --prefix ../intern-workshop/02-vue/02-grade-calculator run dev"
+  }
+}

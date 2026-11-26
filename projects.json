@@ -1,0 +1,95 @@
+{
+  "tracks": [
+    {
+      "id": "nodejs",
+      "label": "Node.js",
+      "folder": "01-nodejs",
+      "order": 1,
+      "status": "done",
+      "color": "#10b981",
+      "description": "Backend fundamentals, REST APIs, Async I/O, WebSockets, and Express."
+    },
+    {
+      "id": "vue",
+      "label": "Vue 3",
+      "folder": "02-vue",
+      "order": 2,
+      "status": "in_progress",
+      "color": "#0ea5e9",
+      "description": "Reactive UI, Composition API, TypeScript, State Management, and SPA architecture."
+    },
+    {
+      "id": "golang",
+      "label": "Golang",
+      "folder": "03-golang",
+      "order": 3,
+      "status": "upcoming",
+      "color": "#06b6d4",
+      "description": "High-performance backend services, concurrency (goroutines/channels), and APIs."
+    },
+    {
+      "id": "system",
+      "label": "System Design",
+      "folder": "04-system",
+      "order": 4,
+      "status": "upcoming",
+      "color": "#8b5cf6",
+      "description": "Architecture, caching, databases, scaling, and distributed systems."
+    }
+  ],
+  "externalProjects": [
+    {
+      "id": "typing-fight",
+      "title": "Typing-fight",
+      "type": "project",
+      "status": "done",
+      "color": "#f59e0b",
+      "summary": "Real-time multiplayer typing battle game built as a monorepo with a Node.js WebSocket server and a Vue 3 + TypeScript frontend.",
+      "tech": ["Node.js", "WebSocket (ws)", "Vue 3", "TypeScript", "Vite"],
+      "connectsTo": ["week-1"],
+      "highlights": [
+        "Real-time bidirectional state sync over WebSockets",
+        "Monorepo dev runner (apps/server + apps/web)",
+        "Bridges Node.js backend skills with Vue 3 frontend"
+      ],
+      "repoPath": "../Typing-fight",
+      "previewUrl": "http://localhost:5001",
+      "githubUrl": ""
+    },
+    {
+      "id": "timer",
+      "title": "Timer",
+      "type": "project",
+      "status": "done",
+      "color": "#f43f5e",
+      "summary": "Full-stack & Desktop smart focus timer with ambient soundscapes, floating PiP, desktop widget, MongoDB persistence, and automated tests.",
+      "tech": ["React 19", "TypeScript", "Tailwind v4", "Zustand", "Express 5", "Mongoose", "Electron", "Howler.js", "Vitest"],
+      "connectsTo": ["week-2"],
+      "highlights": [
+        "Express 5 + MongoDB (Mongoose) backend API",
+        "Electron desktop integration + Floating Picture-in-Picture",
+        "60+ ambient sounds via Howler.js and unit tests with Vitest"
+      ],
+      "repoPath": "../Timer",
+      "previewUrl": "http://localhost:5002",
+      "githubUrl": ""
+    },
+    {
+      "id": "intern-record",
+      "title": "Intern-Record",
+      "type": "project",
+      "status": "in_progress",
+      "color": "#38bdf8",
+      "summary": "Interactive celestial roadmap & local dev orchestrator built to document internship tracks, workshops, and full-stack side projects.",
+      "tech": ["Vue 3", "TypeScript", "Vue Flow", "Vite Plugin", "Node.js"],
+      "connectsTo": ["week-2"],
+      "highlights": [
+        "Custom Vite virtual module auto-scanning workshops/ & projects.json",
+        "Built-in dev server runner & persistent layout.json coordinates",
+        "Precision Astronomical Emblem & Sacred-Geometry UI"
+      ],
+      "repoPath": ".",
+      "githubUrl": ""
+    }
+  ]
+}
