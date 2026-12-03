@@ -201,10 +201,11 @@ export function workshopsPlugin(): Plugin {
           });
           req.on('end', () => {
             try {
-              const { id, action, cwd } = JSON.parse(body) as {
+              const { id, action, cwd, startCommand } = JSON.parse(body) as {
                 id: string;
                 action: 'start' | 'stop';
                 cwd?: string;
+                startCommand?: string;
               };
 
               if (action === 'stop') {
@@ -227,12 +228,17 @@ export function workshopsPlugin(): Plugin {
                     return;
                   }
                   const isWin = process.platform === 'win32';
-                  const npmCmd = isWin ? 'npm.cmd' : 'npm';
-                  const child = spawn(npmCmd, ['run', 'dev'], {
-                    cwd: targetDir,
-                    stdio: 'ignore',
-                    shell: isWin,
-                  });
+                  const child = startCommand
+                    ? spawn(startCommand, {
+                        cwd: targetDir,
+                        stdio: 'ignore',
+                        shell: true,
+                      })
+                    : spawn(isWin ? 'npm.cmd' : 'npm', ['run', 'dev'], {
+                        cwd: targetDir,
+                        stdio: 'ignore',
+                        shell: isWin,
+                      });
                   child.on('exit', () => {
                     runningProcs.delete(id);
                   });

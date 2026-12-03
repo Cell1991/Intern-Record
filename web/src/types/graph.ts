@@ -1,5 +1,5 @@
 export type NodeStatus = 'done' | 'in_progress' | 'upcoming';
-export type NodeKind = 'week' | 'track' | 'workshop' | 'project';
+export type NodeKind = 'week' | 'track' | 'workshop' | 'project' | 'service';
 
 export interface TrackConfig {
   id: string;
@@ -7,6 +7,8 @@ export interface TrackConfig {
   folder: string;
   order: number;
   status: NodeStatus;
+  weekStatus?: NodeStatus;
+  connectsTo?: string[];
   color: string;
   description: string;
 }
@@ -14,7 +16,7 @@ export interface TrackConfig {
 export interface ExternalProjectConfig {
   id: string;
   title: string;
-  type: 'project';
+  type: 'project' | 'service';
   status: NodeStatus;
   color: string;
   summary: string;
@@ -23,6 +25,7 @@ export interface ExternalProjectConfig {
   highlights?: string[];
   repoPath?: string;
   previewUrl?: string;
+  startCommand?: string;
   githubUrl?: string;
 }
 
@@ -65,6 +68,7 @@ export interface GraphNode {
   relativePath?: string;
   repoPath?: string;
   previewUrl?: string;
+  startCommand?: string;
   githubUrl?: string;
   readmePreview?: string;
   x: number;

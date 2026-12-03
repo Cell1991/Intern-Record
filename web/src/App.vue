@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import internRecordData from 'virtual:intern-record';
-import { Search } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import ConstellationGraph from './components/ConstellationGraph.vue';
 import NodeDetailDrawer from './components/NodeDetailDrawer.vue';
@@ -18,7 +17,6 @@ const selectedEdge = ref<{
   target: GraphNode;
   kind: GraphEdge['kind'];
 } | null>(null);
-const searchQuery = ref('');
 const isLocked = ref(true);
 
 function handleSelect(node: GraphNode | null) {
@@ -44,23 +42,27 @@ function handleSelectEdge(edge: {
     <!-- Clean Minimalist Top Toolbar -->
     <header class="topbar">
       <div class="brand" @click="graphRef?.resetView()">
-        <svg class="brand-logo" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="14" r="11" stroke="#18181b" stroke-width="1.6" />
-          <circle cx="14" cy="14" r="3.5" fill="#18181b" />
-          <line x1="2" y1="14" x2="26" y2="14" stroke="#18181b" stroke-width="1.4" />
+        <svg class="brand-logo" viewBox="0 0 32 32" fill="none">
+          <path
+            d="M24 8.5L22.5 23.5"
+            stroke="currentColor"
+            stroke-opacity="0.25"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+          <path
+            d="M7.5 22.5L12 14L24 8.5M12 14L22.5 23.5"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="14" r="3" fill="currentColor" />
+          <circle cx="24" cy="8.5" r="2.3" fill="currentColor" />
+          <circle cx="22.5" cy="23.5" r="2.5" fill="currentColor" />
+          <circle cx="7.5" cy="22.5" r="2" fill="currentColor" />
         </svg>
         <span class="brand-name">Intern-Record</span>
-      </div>
-
-      <div class="search-area">
-        <div class="search-wrap">
-          <Search :size="15" />
-          <input
-            v-model="searchQuery"
-            type="text"
-            placeholder="Search..."
-          />
-        </div>
       </div>
     </header>
 
@@ -71,7 +73,7 @@ function handleSelectEdge(edge: {
         :edges="graph.edges"
         :selected-id="selectedNode?.id ?? null"
         :selected-edge-id="selectedEdge?.id ?? null"
-        :search-query="searchQuery"
+        search-query=""
         :locked="isLocked"
         :sidebar-open="Boolean(selectedNode || selectedEdge)"
         @select="handleSelect"
@@ -111,69 +113,38 @@ function handleSelectEdge(edge: {
   justify-content: space-between;
   gap: 16px;
   z-index: 35;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--bg-surface);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  border-bottom: 1px solid var(--border-soft);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   cursor: pointer;
   justify-self: start;
+  color: var(--text-ink);
 }
 
 .brand-logo {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.06) rotate(-3deg);
 }
 
 .brand-name {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  color: #18181b;
-}
-
-.search-area {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 14px;
-  background: #f4f4f5;
-  border: 1px solid rgba(24, 24, 27, 0.06);
-  border-radius: 10px;
-  color: #71717a;
-  transition: all 0.18s ease;
-}
-
-.search-wrap:focus-within {
-  background: #ffffff;
-  border-color: rgba(24, 24, 27, 0.28);
-  color: #18181b;
-  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
-}
-
-.search-wrap input {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #18181b;
-  font-size: 13px;
-  width: 170px;
-}
-
-.search-wrap input::placeholder {
-  color: #a1a1aa;
+  letter-spacing: -0.03em;
+  color: var(--text-ink);
 }
 
 .canvas-stage {

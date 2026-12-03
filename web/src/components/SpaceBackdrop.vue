@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
+import { useTheme } from '../composables/useTheme';
+
+const { isDark } = useTheme();
 
 interface Mote {
   x: number;
@@ -70,6 +73,8 @@ onMounted(() => {
     tick += 0.016;
     ctx.clearRect(0, 0, width, height);
 
+    const rgb = isDark.value ? '250, 250, 250' : '24, 24, 27';
+
     // Subtle warm-ink cursor presence
     if (mouse.x > 0 && mouse.y > 0) {
       const aura = ctx.createRadialGradient(
@@ -80,8 +85,8 @@ onMounted(() => {
         mouse.y,
         CURSOR_AURA_RADIUS
       );
-      aura.addColorStop(0, 'rgba(24, 24, 27, 0.028)');
-      aura.addColorStop(1, 'rgba(24, 24, 27, 0)');
+      aura.addColorStop(0, `rgba(${rgb}, ${isDark.value ? 0.04 : 0.028})`);
+      aura.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = aura;
       ctx.beginPath();
       ctx.arc(mouse.x, mouse.y, CURSOR_AURA_RADIUS, 0, Math.PI * 2);
@@ -101,7 +106,7 @@ onMounted(() => {
       const proximity = dm < CURSOR_AURA_RADIUS ? 1 - dm / CURSOR_AURA_RADIUS : 0;
       const alpha = Math.min(0.5, m.baseAlpha * breathe + proximity * 0.22);
 
-      ctx.fillStyle = `rgba(24, 24, 27, ${alpha})`;
+      ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.r + proximity * 0.4, 0, Math.PI * 2);
       ctx.fill();

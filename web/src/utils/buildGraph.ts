@@ -8,6 +8,8 @@ export function getNodeDimensions(kind: NodeKind): { w: number; h: number } {
       return { w: 150, h: 110 };
     case 'workshop':
       return { w: 180, h: 92 };
+    case 'service':
+      return { w: 170, h: 92 };
     case 'project':
       return { w: 200, h: 108 };
   }
@@ -25,7 +27,8 @@ export function buildGraph(data: InternRecordData): {
   //    and branch each Track alternating Up (-135) / Down (+135) from its Week!
   const sortedTracks = [...data.tracks].sort((a, b) => a.order - b.order);
   const weekSpacingX = 320;
-  const startX = -((sortedTracks.length - 1) * weekSpacingX) / 2;
+  // Keep Week 1..4 anchored at their original positions so adding Week 5+ never shifts existing nodes
+  const startX = -((Math.min(sortedTracks.length, 4) - 1) * weekSpacingX) / 2;
   const { w: weekW, h: weekH } = getNodeDimensions('week');
   const { w: trackW, h: trackH } = getNodeDimensions('track');
 
@@ -37,7 +40,7 @@ export function buildGraph(data: InternRecordData): {
       id: weekId,
       label: `Week ${track.order}`,
       kind: 'week',
-      status: track.status,
+      status: track.weekStatus ?? track.status,
       color: track.color,
       radius: 16,
       trackId: track.id,
@@ -65,6 +68,12 @@ export function buildGraph(data: InternRecordData): {
     const dir = idx % 2 === 0 ? -1 : 1;
     const trackCy = dir * 135;
 
+    const extraWeeks = (track.connectsTo ?? [])
+      .map((id) => Number(id.replace('week-', '')))
+      .filter((n) => !Number.isNaN(n));
+    const weekNums = Array.from(new Set([...extraWeeks, track.order])).sort((a, b) => a - b);
+    const weekBadge = weekNums.length > 1 ? `WEEK ${weekNums[0]}–${weekNums[weekNums.length - 1]}` : `WEEK ${track.order}`;
+
     const trackNode: GraphNode = {
       id: track.id,
       label: track.label,
@@ -74,7 +83,7 @@ export function buildGraph(data: InternRecordData): {
       radius: 22,
       trackId: track.id,
       summary: track.description,
-      tech: [`WEEK ${track.order}`, track.label],
+      tech: [weekBadge, track.label],
       highlights: [`Folder: ../intern-workshop/${track.folder}`],
       relativePath: `../intern-workshop/${track.folder}`,
       x: cx - trackW / 2,
@@ -91,6 +100,20 @@ export function buildGraph(data: InternRecordData): {
       color: '#52525b',
     });
   });
+
+  // Connect any additional Weeks spanned by a Track (e.g. Golang spanning Week 2 and Week 3)
+  for (const track of sortedTracks) {
+    for (const sourceId of track.connectsTo ?? []) {
+      if (!nodeMap.has(sourceId) || sourceId === `week-${track.order}`) continue;
+      edges.push({
+        id: `week-track-${sourceId}-${track.id}`,
+        source: sourceId,
+        target: track.id,
+        kind: 'track-child',
+        color: '#52525b',
+      });
+    }
+  }
 
   // 2. Branch Workshops outward from their parent Track
   const workshopsByTrack = new Map<string, typeof data.workshops>();
@@ -168,8 +191,7 @@ export function buildGraph(data: InternRecordData): {
     }
   }
 
-  // 4. Side Projects placed on the opposite open side of their connected Week
-  const { w: pw, h: ph } = getNodeDimensions('project');
+  // 4. Side Projects & Sub-Services placed on the opposite open side of their connected Week
   const sideCountByAnchor = new Map<string, number>();
 
   for (const proj of data.externalProjects) {
@@ -212,21 +234,25 @@ export function buildGraph(data: InternRecordData): {
     const cx = baseCx - ((totalForAnchor - 1) * spreadX) / 2 + slotIdx * spreadX;
     const cy = isEvenWeek ? -185 : 185;
 
+    const kind: NodeKind = proj.type === 'service' ? 'service' : 'project';
+    const { w: nw, h: nh } = getNodeDimensions(kind);
+
     const node: GraphNode = {
       id: proj.id,
       label: proj.title,
-      kind: 'project',
+      kind,
       status: proj.status,
       color: proj.color,
-      radius: 18,
+      radius: kind === 'service' ? 14 : 18,
       summary: proj.summary,
       tech: proj.tech,
       highlights: proj.highlights ?? [],
       repoPath: proj.repoPath,
       previewUrl: proj.previewUrl,
+      startCommand: proj.startCommand,
       githubUrl: proj.githubUrl,
-      x: cx - pw / 2,
-      y: cy - ph / 2,
+      x: cx - nw / 2,
+      y: cy - nh / 2,
     };
     nodes.push(node);
     nodeMap.set(node.id, node);

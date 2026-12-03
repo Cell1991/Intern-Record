@@ -1,8 +1,51 @@
 :root {
   color-scheme: light;
   --bg-paper: #fafafa;
+  --bg-surface: rgba(255, 255, 255, 0.9);
+  --bg-surface-strong: rgba(255, 255, 255, 0.96);
+  --bg-surface-hover: #ffffff;
+  --bg-chip: #f4f4f5;
   --text-ink: #18181b;
   --text-muted: #71717a;
+  --text-subtle: #52525b;
+  --text-faint: #a1a1aa;
+  --text-dim: #d4d4d8;
+  --border-soft: rgba(24, 24, 27, 0.08);
+  --border-medium: rgba(24, 24, 27, 0.14);
+  --shadow-soft: rgba(24, 24, 27, 0.07);
+  --grid-major: rgba(24, 24, 27, 0.08);
+  --grid-minor: rgba(24, 24, 27, 0.035);
+  --guide-line: rgba(24, 24, 27, 0.45);
+  --ripple-ring: rgba(24, 24, 27, 0.22);
+  --ripple-echo: rgba(24, 24, 27, 0.14);
+  --solar-core: rgba(24, 24, 27, 0.22);
+  --solar-glow: rgba(24, 24, 27, 0.06);
+  --solar-pulse: rgba(24, 24, 27, 0.55);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-paper: #09090b;
+  --bg-surface: rgba(24, 24, 27, 0.9);
+  --bg-surface-strong: rgba(18, 18, 21, 0.96);
+  --bg-surface-hover: #27272a;
+  --bg-chip: #27272a;
+  --text-ink: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #d4d4d8;
+  --text-faint: #52525b;
+  --text-dim: #3f3f46;
+  --border-soft: rgba(250, 250, 250, 0.1);
+  --border-medium: rgba(250, 250, 250, 0.18);
+  --shadow-soft: rgba(0, 0, 0, 0.45);
+  --grid-major: rgba(250, 250, 250, 0.09);
+  --grid-minor: rgba(250, 250, 250, 0.04);
+  --guide-line: rgba(250, 250, 250, 0.45);
+  --ripple-ring: rgba(250, 250, 250, 0.28);
+  --ripple-echo: rgba(250, 250, 250, 0.16);
+  --solar-core: rgba(250, 250, 250, 0.25);
+  --solar-glow: rgba(250, 250, 250, 0.08);
+  --solar-pulse: rgba(250, 250, 250, 0.65);
 }
 
 * {
@@ -17,8 +60,9 @@ body,
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #fafafa;
+  background: var(--bg-paper);
   color: var(--text-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
   font-family: 'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.01em;
@@ -37,6 +81,26 @@ a,
 
 .vue-flow__pane.dragging {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%2318181b' stroke='%23ffffff' stroke-width='1.6'/%3E%3C/svg%3E") 11 11, grabbing !important;
+}
+
+:root[data-theme='dark'] html,
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] #app {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l13 9-6 1.6L8.5 19z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, default;
+}
+
+:root[data-theme='dark'] button,
+:root[data-theme='dark'] a,
+:root[data-theme='dark'] .star-node {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 0 1 3 0V10h1.5a1.5 1.5 0 0 1 1.5 1.5V12h1a1.5 1.5 0 0 1 1.5 1.5v1.2c0 3.2-2.2 5.8-5.5 5.8-2.8 0-4.7-1.6-6-4.2l-1.4-2.8a1.4 1.4 0 0 1 2.4-1.4L9 13.5V11z' fill='%23fafafa' stroke='%2309090b' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 8 2, pointer !important;
+}
+
+:root[data-theme='dark'] .vue-flow__pane {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3' fill='%23fafafa' stroke='%2309090b' stroke-width='1.5'/%3E%3Cpath d='M12 2v4M12 18v4M2 12h4M18 12h4' stroke='%23fafafa' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 11 11, grab !important;
+}
+
+:root[data-theme='dark'] .vue-flow__pane.dragging {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23fafafa' stroke='%2309090b' stroke-width='1.6'/%3E%3C/svg%3E") 11 11, grabbing !important;
 }
 
 h1, h2, h3, .font-display {
@@ -59,10 +123,10 @@ h1, h2, h3, .font-display {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(24, 24, 27, 0.14);
+  background: var(--border-medium);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(24, 24, 27, 0.28);
+  background: var(--text-faint);
 }

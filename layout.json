@@ -8,35 +8,79 @@
     "y": -166
   },
   "vue-online-shop-web": {
-    "x": -90,
-    "y": 44
+    "x": -20,
+    "y": 74
   },
   "vue": {
     "x": -235,
-    "y": 35
+    "y": 65
   },
   "typing-fight": {
     "x": -580,
-    "y": 66
+    "y": 81
   },
   "timer": {
     "x": -260,
-    "y": -274
+    "y": -364
   },
   "intern-record": {
-    "x": -100,
-    "y": -189
+    "x": -120,
+    "y": -264
   },
   "nodejs": {
     "x": -555,
     "y": -175
   },
   "vue-grade-calculator": {
-    "x": -140,
-    "y": 144
+    "x": -110,
+    "y": 174
   },
   "vue-profile-card": {
     "x": -250,
     "y": 224
+  },
+  "week-2": {
+    "x": -215,
+    "y": -45
+  },
+  "golang": {
+    "x": 105,
+    "y": -245
+  },
+  "week-3": {
+    "x": 125,
+    "y": -45
+  },
+  "golang-go-fundamentals": {
+    "x": 90,
+    "y": -416
+  },
+  "piano-midi": {
+    "x": 80,
+    "y": 166
+  },
+  "piano-midi-ai": {
+    "x": 95,
+    "y": 314
+  },
+  "golang-fiber-profile-rest-api": {
+    "x": 390,
+    "y": -136
+  },
+  "golang-fiber-gorm-mysql-crud": {
+    "x": 310,
+    "y": -236
+  },
+  "golang-fiber-basic-auth-api": {
+    "x": 210,
+    "y": -336
+  },
+  "week-4": {
+    "x": 575,
+    "y": -45
+  },
+  "system": {
+    "x": 555,
+    "y": 65
   }
 }

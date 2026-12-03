@@ -98,7 +98,12 @@ async function startProject() {
     const res = await fetch('/__intern-record/runner', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: props.node.id, action: 'start', cwd }),
+      body: JSON.stringify({
+        id: props.node.id,
+        action: 'start',
+        cwd,
+        startCommand: props.node.startCommand,
+      }),
     });
     if (res.ok) {
       const data = (await res.json()) as { running?: string[] };
@@ -194,7 +199,13 @@ const connectedNodes = computed(() => {
       <div class="inspector-header">
         <div class="header-text">
           <span class="eyebrow font-mono">
-            {{ node.kind === 'project' ? 'SIDE · PROJECT' : node.kind.toUpperCase() }}
+            {{
+              node.kind === 'project'
+                ? 'SIDE · PROJECT'
+                : node.kind === 'service'
+                  ? 'SUB · SERVICE'
+                  : node.kind.toUpperCase()
+            }}
           </span>
           <h2 class="title">{{ node.label }}</h2>
         </div>
@@ -306,14 +317,15 @@ const connectedNodes = computed(() => {
   right: 0;
   bottom: 0;
   width: min(380px, 100vw);
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--bg-surface-strong);
   backdrop-filter: blur(20px);
-  border-left: 1px solid rgba(24, 24, 27, 0.08);
+  border-left: 1px solid var(--border-soft);
   display: flex;
   flex-direction: column;
   z-index: 30;
-  box-shadow: -8px 0 32px rgba(24, 24, 27, 0.04);
+  box-shadow: -8px 0 32px var(--shadow-soft);
   overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .inspector-header {
@@ -322,7 +334,7 @@ const connectedNodes = computed(() => {
   align-items: flex-start;
   gap: 12px;
   padding: 20px 22px 16px;
-  border-bottom: 1px solid rgba(24, 24, 27, 0.07);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .header-text {
@@ -335,7 +347,7 @@ const connectedNodes = computed(() => {
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
-  color: #71717a;
+  color: var(--text-muted);
 }
 
 .title {
@@ -343,13 +355,13 @@ const connectedNodes = computed(() => {
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: #18181b;
+  color: var(--text-ink);
 }
 
 .close-btn {
-  background: rgba(24, 24, 27, 0.04);
-  border: 1px solid rgba(24, 24, 27, 0.08);
-  color: #52525b;
+  background: var(--bg-chip);
+  border: 1px solid var(--border-soft);
+  color: var(--text-subtle);
   width: 28px;
   height: 28px;
   border-radius: 999px;
@@ -361,9 +373,8 @@ const connectedNodes = computed(() => {
 }
 
 .close-btn:hover {
-  color: #18181b;
-  background: rgba(24, 24, 27, 0.09);
-  border-color: rgba(24, 24, 27, 0.2);
+  color: var(--text-ink);
+  border-color: var(--border-medium);
 }
 
 .inspector-body {
@@ -378,7 +389,7 @@ const connectedNodes = computed(() => {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.65;
-  color: #3f3f46;
+  color: var(--text-subtle);
 }
 
 .run-bar {

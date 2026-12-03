@@ -23,18 +23,49 @@
       "label": "Golang",
       "folder": "03-golang",
       "order": 3,
-      "status": "upcoming",
+      "status": "in_progress",
+      "weekStatus": "in_progress",
+      "connectsTo": ["week-2"],
       "color": "#06b6d4",
       "description": "High-performance backend services, concurrency (goroutines/channels), and APIs."
     },
     {
       "id": "system",
-      "label": "System Design",
+      "label": "System Engineer",
       "folder": "04-system",
       "order": 4,
-      "status": "upcoming",
+      "status": "in_progress",
+      "weekStatus": "in_progress",
+      "connectsTo": ["week-3"],
       "color": "#8b5cf6",
-      "description": "Architecture, caching, databases, scaling, and distributed systems."
+      "description": "Linux, networking, server infrastructure, deployment, and system operations."
+    },
+    {
+      "id": "week5-upcoming",
+      "label": "TBA",
+      "folder": "05-upcoming",
+      "order": 5,
+      "status": "upcoming",
+      "color": "#71717a",
+      "description": "Upcoming internship track for Week 5."
+    },
+    {
+      "id": "week6-upcoming",
+      "label": "TBA",
+      "folder": "06-upcoming",
+      "order": 6,
+      "status": "upcoming",
+      "color": "#71717a",
+      "description": "Upcoming internship track for Week 6."
+    },
+    {
+      "id": "week7-upcoming",
+      "label": "TBA",
+      "folder": "07-upcoming",
+      "order": 7,
+      "status": "upcoming",
+      "color": "#71717a",
+      "description": "Upcoming internship track for Week 7."
     }
   ],
   "externalProjects": [
@@ -89,6 +120,43 @@
         "Precision Astronomical Emblem & Sacred-Geometry UI"
       ],
       "repoPath": ".",
+      "githubUrl": ""
+    },
+    {
+      "id": "piano-midi",
+      "title": "Piano MIDI",
+      "type": "project",
+      "status": "done",
+      "color": "#a855f7",
+      "summary": "Interactive piano MIDI studio with live sheet music rendering (VexFlow), Web Audio engine, and Python AI transcription server.",
+      "tech": ["React 19", "TypeScript", "Tailwind v4", "VexFlow", "Vite", "Python"],
+      "connectsTo": ["week-3"],
+      "highlights": [
+        "Real-time sheet music notation rendered with VexFlow",
+        "Web Audio / MIDI playback & practice engine",
+        "Python transcription server (server/transcribe_server.py)"
+      ],
+      "repoPath": "../piano-midi",
+      "previewUrl": "http://localhost:5004",
+      "githubUrl": ""
+    },
+    {
+      "id": "piano-midi-ai",
+      "title": "Piano MIDI AI Server",
+      "type": "service",
+      "status": "done",
+      "color": "#c084fc",
+      "summary": "FastAPI AI transcription server (port 5404) for Piano MIDI that converts YouTube URLs and audio files into playable piano MIDI.",
+      "tech": ["Python", "FastAPI", "Uvicorn", "yt-dlp", "Demucs", "pretty-midi"],
+      "connectsTo": ["piano-midi"],
+      "highlights": [
+        "FastAPI + Uvicorn server on http://127.0.0.1:5404",
+        "YouTube-to-MIDI & audio-to-MIDI endpoints (/transcribe/youtube/start, /transcribe/audio)",
+        "Piano stem isolation & GPU/CPU model caching (server/transcribe_server.py)"
+      ],
+      "repoPath": "../piano-midi/server",
+      "previewUrl": "http://127.0.0.1:5404/health",
+      "startCommand": ".venv\\Scripts\\python.exe transcribe_server.py",
       "githubUrl": ""
     }
   ]

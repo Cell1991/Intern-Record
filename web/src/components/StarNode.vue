@@ -28,7 +28,7 @@ defineProps<{
         viewBox="0 0 64 64"
       >
         <!-- Top & Bottom IC Pin Leads -->
-        <g :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'" stroke-width="1.3" stroke-linecap="round">
+        <g :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'" stroke-width="1.3" stroke-linecap="round">
           <line x1="24" y1="11" x2="24" y2="17" />
           <line x1="32" y1="11" x2="32" y2="17" />
           <line x1="40" y1="11" x2="40" y2="17" />
@@ -38,11 +38,11 @@ defineProps<{
         </g>
 
         <!-- Left & Right Bus Solder Pads (where main timeline enters/exits) -->
-        <g :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'" stroke-width="1.3">
+        <g :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'" stroke-width="1.3">
           <line x1="9" y1="32" x2="17" y2="32" />
           <line x1="47" y1="32" x2="55" y2="32" />
-          <circle cx="9" cy="32" r="2" fill="#fafafa" />
-          <circle cx="55" cy="32" r="2" fill="#fafafa" />
+          <circle cx="9" cy="32" r="2" fill="var(--bg-paper)" />
+          <circle cx="55" cy="32" r="2" fill="var(--bg-paper)" />
         </g>
 
         <!-- IC Chip Package (Mounted vs Unpopulated PCB Footprint for upcoming) -->
@@ -52,8 +52,8 @@ defineProps<{
           width="30"
           height="30"
           rx="4"
-          fill="#fafafa"
-          :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          fill="var(--bg-paper)"
+          :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
           stroke-width="1.6"
           :stroke-dasharray="data.status === 'upcoming' ? '3 3' : undefined"
         />
@@ -66,7 +66,7 @@ defineProps<{
           height="22"
           rx="2"
           fill="none"
-          :stroke="data.status === 'upcoming' ? '#d4d4d8' : '#52525b'"
+          :stroke="data.status === 'upcoming' ? 'var(--text-dim)' : 'var(--text-subtle)'"
           stroke-width="0.9"
           stroke-opacity="0.65"
         />
@@ -76,7 +76,7 @@ defineProps<{
           cx="23.5"
           cy="23.5"
           r="1.3"
-          :fill="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          :fill="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
         />
 
         <!-- Week Code -->
@@ -87,7 +87,7 @@ defineProps<{
           font-size="10"
           font-weight="700"
           letter-spacing="0.04em"
-          :fill="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          :fill="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
           class="font-mono"
         >
           {{ data.tech[0] }}
@@ -106,7 +106,7 @@ defineProps<{
             cy="50"
             r="34"
             fill="none"
-            :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#27272a'"
+            :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
             stroke-width="1.2"
             stroke-opacity="0.45"
             stroke-dasharray="14 6 2 6"
@@ -116,14 +116,14 @@ defineProps<{
             cx="84"
             cy="50"
             r="2.2"
-            fill="#18181b"
+            fill="var(--text-ink)"
           />
           <circle
             v-if="data.status !== 'upcoming'"
             cx="16"
             cy="50"
             r="2.2"
-            fill="#18181b"
+            fill="var(--text-ink)"
           />
         </g>
 
@@ -131,8 +131,8 @@ defineProps<{
           cx="50"
           cy="50"
           r="23"
-          fill="#fafafa"
-          :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          fill="var(--bg-paper)"
+          :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
           stroke-width="1.6"
         />
 
@@ -144,7 +144,7 @@ defineProps<{
             height="24"
             rx="2"
             fill="none"
-            :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#52525b'"
+            :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-subtle)'"
             stroke-width="1.1"
             stroke-opacity="0.65"
           />
@@ -156,7 +156,7 @@ defineProps<{
             rx="2"
             transform="rotate(45 50 50)"
             fill="none"
-            :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#52525b'"
+            :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-subtle)'"
             stroke-width="1.1"
             stroke-opacity="0.65"
           />
@@ -164,7 +164,7 @@ defineProps<{
 
         <path
           d="M50 18 L50 28 M50 72 L50 82 M18 50 L28 50 M72 50 L82 50"
-          :stroke="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          :stroke="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
           stroke-width="1.4"
           stroke-linecap="round"
         />
@@ -173,13 +173,13 @@ defineProps<{
           cx="50"
           cy="50"
           r="6"
-          :fill="data.status === 'upcoming' ? '#a1a1aa' : '#18181b'"
+          :fill="data.status === 'upcoming' ? 'var(--text-faint)' : 'var(--text-ink)'"
         />
         <circle
           cx="50"
           cy="50"
           r="2.2"
-          fill="#fafafa"
+          fill="var(--bg-paper)"
         />
       </svg>
 
@@ -195,13 +195,13 @@ defineProps<{
             cy="50"
             r="35"
             fill="none"
-            stroke="#52525b"
+            stroke="var(--text-subtle)"
             stroke-width="1.15"
             stroke-opacity="0.45"
             stroke-dasharray="18 8 3 8"
           />
-          <circle cx="50" cy="15" r="2.2" fill="#18181b" />
-          <circle cx="50" cy="85" r="2.2" fill="#18181b" />
+          <circle cx="50" cy="15" r="2.2" fill="var(--text-ink)" />
+          <circle cx="50" cy="85" r="2.2" fill="var(--text-ink)" />
         </g>
 
         <rect
@@ -210,8 +210,8 @@ defineProps<{
           width="34"
           height="34"
           transform="rotate(45 50 50)"
-          fill="#fafafa"
-          stroke="#18181b"
+          fill="var(--bg-paper)"
+          stroke="var(--text-ink)"
           stroke-width="1.6"
         />
 
@@ -221,16 +221,68 @@ defineProps<{
           width="26"
           height="26"
           fill="none"
-          stroke="#52525b"
+          stroke="var(--text-subtle)"
           stroke-width="1"
           stroke-opacity="0.55"
         />
 
         <path
           d="M50 12 L52.2 47.8 L88 50 L52.2 52.2 L50 88 L47.8 52.2 L12 50 L47.8 47.8 Z"
-          fill="#18181b"
+          fill="var(--text-ink)"
         />
-        <circle cx="50" cy="50" r="3.6" fill="#f6f5f0" />
+        <circle cx="50" cy="50" r="3.6" fill="var(--bg-paper)" />
+      </svg>
+
+      <!-- 2.5 SERVICE: Monochrome Hexagonal Satellite Relay (Sub-service split from a Project) -->
+      <svg
+        v-else-if="data.kind === 'service'"
+        class="svg-service"
+        viewBox="0 0 64 64"
+      >
+        <g class="spin-slow-ccw">
+          <circle
+            cx="32"
+            cy="32"
+            r="24"
+            fill="none"
+            stroke="var(--text-subtle)"
+            stroke-width="1.15"
+            stroke-opacity="0.45"
+            stroke-dasharray="10 6 2 6"
+          />
+          <circle cx="32" cy="8" r="1.8" fill="var(--text-ink)" />
+        </g>
+
+        <!-- Outer Hexagon Body -->
+        <polygon
+          points="32,14 47.6,23 47.6,41 32,50 16.4,41 16.4,23"
+          fill="var(--bg-paper)"
+          stroke="var(--text-ink)"
+          stroke-width="1.55"
+          stroke-linejoin="round"
+        />
+
+        <!-- Inner Hexagon Frame -->
+        <polygon
+          points="32,19 43.3,25.5 43.3,38.5 32,45 20.7,38.5 20.7,25.5"
+          fill="none"
+          stroke="var(--text-subtle)"
+          stroke-width="0.95"
+          stroke-opacity="0.6"
+          stroke-linejoin="round"
+        />
+
+        <!-- Vertical & Horizontal Signal Ticks -->
+        <path
+          d="M32 19 L32 25 M32 39 L32 45 M20.7 32 L25 32 M39 32 L43.3 32"
+          stroke="var(--text-subtle)"
+          stroke-width="1.1"
+          stroke-linecap="round"
+        />
+
+        <!-- Central Relay Core -->
+        <circle cx="32" cy="32" r="4.6" fill="var(--text-ink)" />
+        <circle cx="32" cy="32" r="1.8" fill="var(--bg-paper)" />
       </svg>
 
       <!-- 3. WORKSHOP: Monochrome Portal Node (Web) or Diamond Waypoint (Code) -->
@@ -246,24 +298,24 @@ defineProps<{
               cy="32"
               r="22"
               fill="none"
-              stroke="#3f3f46"
+              stroke="var(--text-subtle)"
               stroke-width="1.35"
               stroke-opacity="0.75"
               stroke-dasharray="20 12"
               stroke-linecap="round"
             />
-            <circle cx="54" cy="32" r="2" fill="#18181b" />
+            <circle cx="54" cy="32" r="2" fill="var(--text-ink)" />
           </g>
           <circle
             cx="32"
             cy="32"
             r="14"
-            fill="#fafafa"
-            stroke="#18181b"
+            fill="var(--bg-paper)"
+            stroke="var(--text-ink)"
             stroke-width="1.6"
           />
-          <circle cx="32" cy="32" r="5.5" fill="#18181b" />
-          <circle cx="32" cy="32" r="2" fill="#f6f5f0" />
+          <circle cx="32" cy="32" r="5.5" fill="var(--text-ink)" />
+          <circle cx="32" cy="32" r="2" fill="var(--bg-paper)" />
         </template>
 
         <template v-else>
@@ -274,8 +326,8 @@ defineProps<{
             height="24"
             rx="3"
             transform="rotate(45 32 32)"
-            fill="#fafafa"
-            stroke="#18181b"
+            fill="var(--bg-paper)"
+            stroke="var(--text-ink)"
             stroke-width="1.5"
           />
           <rect
@@ -285,19 +337,19 @@ defineProps<{
             height="11"
             rx="1.5"
             transform="rotate(45 32 32)"
-            fill="#18181b"
+            fill="var(--text-ink)"
           />
-          <circle cx="32" cy="32" r="2" fill="#f6f5f0" />
+          <circle cx="32" cy="32" r="2" fill="var(--bg-paper)" />
         </template>
       </svg>
     </div>
 
     <div class="star-label-wrap" :class="`label-${data.kind}`">
-      <span v-if="data.kind === 'track'" class="star-index font-mono">
-        {{ data.tech[0] }}
-      </span>
-      <span v-else-if="data.kind === 'project'" class="star-badge font-mono">
+      <span v-if="data.kind === 'project'" class="star-badge font-mono">
         SIDE · PROJECT
+      </span>
+      <span v-else-if="data.kind === 'service'" class="star-badge font-mono">
+        SUB · SERVICE
       </span>
       <div class="star-title">{{ data.label }}</div>
     </div>
@@ -360,6 +412,12 @@ defineProps<{
   height: 82px;
 }
 
+.svg-service {
+  width: 60px;
+  height: 60px;
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
 .svg-workshop {
   width: 56px;
   height: 56px;
@@ -368,6 +426,7 @@ defineProps<{
 
 .star-node.selected .svg-track,
 .star-node.selected .svg-project,
+.star-node.selected .svg-service,
 .star-node.selected .svg-workshop {
   filter: drop-shadow(0 6px 14px rgba(24, 24, 27, 0.18));
 }
@@ -409,31 +468,35 @@ defineProps<{
   top: calc(50% + 28px);
 }
 
+.star-label-wrap.label-service {
+  top: calc(50% + 30px);
+}
+
 .star-index {
   font-size: 9.5px;
   letter-spacing: 0.14em;
-  color: #52525b;
+  color: var(--text-subtle);
 }
 
 .status-upcoming .star-index {
-  color: #a1a1aa;
+  color: var(--text-faint);
 }
 
 .star-badge {
   font-size: 9px;
   letter-spacing: 0.14em;
-  color: #52525b;
+  color: var(--text-subtle);
 }
 
 .star-title {
   font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Thai', sans-serif;
   font-size: 12.5px;
   font-weight: 600;
-  color: #18181b;
+  color: var(--text-ink);
   white-space: nowrap;
   text-shadow:
-    0 0 8px #fafafa,
-    0 0 14px #fafafa;
+    0 0 8px var(--bg-paper),
+    0 0 14px var(--bg-paper);
 }
 
 .kind-track .star-title,
